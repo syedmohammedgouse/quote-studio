@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quote Studio</title>
+<meta name="claude:search" content="A quotation maker for a photography studio. Pick a package, enter client details and add-ons, choose one of eight designs and generate an A4 PDF quote with packages and terms. Warm cream and brown app with a live preview, like an invoice or estimate builder.">
+<meta name="theme-color" content="#f5f4ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Quotes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <button class="back" id="back" aria-label="Back" style="visibility:hidden">‹ Back</button>
+  <h1 id="title">Quotes</h1>
+  <div class="top-act" id="topAct"></div>
+</header>
+
+<main id="main"></main>
+
+<nav class="tabs" id="tabs">
+  <a href="#quotes" data-tab="quotes"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h7"/></svg>Quotes</a>
+  <a href="#new" data-tab="new" class="tab-new"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New</a>
+  <a href="#catalog" data-tab="catalog"><svg viewBox="0 0 24 24"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z"/></svg>Packages</a>
+  <a href="#settings" data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</a>
+</nav>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-bar">
+    <button id="modalClose">Close</button>
+    <b id="modalTitle">Preview</b>
+    <span></span>
+  </div>
+  <div class="modal-body" id="modalBody"></div>
+</div>
+
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<div class="busy" id="busy" hidden><div><span class="spin"></span><p id="busyText">Preparing PDF…</p></div></div>
+<div class="toast" id="toast" hidden></div>
+<div id="renderHost" class="render-host" aria-hidden="true"></div>
+
+<script src="seed.js"></script>
+<script src="templates.js"></script>
+<script src="vendor/html2canvas.min.js" defer></script>
+<script src="vendor/jspdf.umd.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "Quote Studio",
+  "short_name": "Quotes",
+  "description": "Make and share photography quotations as PDFs.",
+  "start_url": "./#quotes",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f4ec",
+  "theme_color": "#f5f4ec",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
